@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">STAY ORGANIZED</p>
+      <h1>TaskFlow</h1>
+      <p class="subtitle">A simple space to plan your day and get things done.</p>
+    </header>
+
+    <section class="panel" aria-label="Add a task">
+      <form id="task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" type="text" maxlength="120" placeholder="What do you need to do?" required>
+        <button type="submit" class="primary-btn">Add task</button>
+      </form>
+      <p id="form-message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="toolbar" aria-label="Task filters">
+      <div class="filters">
+        <button class="filter active" data-filter="all" type="button">All <span id="all-count">0</span></button>
+        <button class="filter" data-filter="active" type="button">Active <span id="active-count">0</span></button>
+        <button class="filter" data-filter="completed" type="button">Completed <span id="completed-count">0</span></button>
+      </div>
+      <button id="clear-completed" class="text-btn" type="button">Clear completed</button>
+    </section>
+
+    <section class="task-panel">
+      <div class="list-heading">
+        <h2>Your tasks</h2>
+        <span id="progress-label">0 tasks</span>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">✓</div>
+        <h3>Nothing here yet</h3>
+        <p>Add a task above and it will appear here.</p>
+      </div>
+    </section>
+    <footer>Tasks are saved in this browser using local storage.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
